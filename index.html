@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .game-container { display: flex; justify-content: space-around; padding: 20px; font-family: Arial; }
+        .box { width: 150px; min-height: 200px; border: 2px dashed #ccc; padding: 10px; text-align: center; }
+        .item { background: #ffd700; margin: 10px; padding: 10px; cursor: pointer; border-radius: 5px; }
+        .target { background: #e0f7fa; border: 2px solid #00acc1; }
+        h3 { color: #333; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">🔬 第三單元：誰的家在哪？</h2>
+    <div class="game-container">
+        <div id="items" class="box">
+            <h3>待分類生物</h3>
+            </div>
+        
+        <div class="target box" ondrop="drop(event, 'Monera')" ondragover="allowDrop(event)">
+            <h3>原核生物界</h3>
+        </div>
+        <div class="target box" ondrop="drop(event, 'Protista')" ondragover="allowDrop(event)">
+            <h3>原生生物界</h3>
+        </div>
+        <div class="target box" ondrop="drop(event, 'Fungi')" ondragover="allowDrop(event)">
+            <h3>菌物界</h3>
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            { name: '大腸桿菌', category: 'Monera' },
+            { name: '藍菌', category: 'Monera' },
+            { name: '變形蟲', category: 'Protista' },
+            { name: '石蓴', category: 'Protista' },
+            { name: '酵母菌', category: 'Fungi' },
+            { name: '靈芝', category: 'Fungi' }
+        ];
+
+        function initGame() {
+            const container = document.getElementById('items');
+            data.sort(() => Math.random() - 0.5).forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerText = item.name;
+                div.draggable = true;
+                div.id = 'bio-' + index;
+                div.dataset.cat = item.category;
+                div.ondragstart = (e) => e.dataTransfer.setData("text", e.target.id);
+                container.appendChild(div);
+            });
+        }
+
+        function allowDrop(e) { e.preventDefault(); }
+        function drop(e, targetCat) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData("text");
+            const el = document.getElementById(id);
+            if (el.dataset.cat === targetCat) {
+                e.target.appendChild(el);
+                el.style.background = "#90ee90"; // 答對變綠色
+            } else {
+                alert("找錯家了！再想想牠有沒有核膜？");
+            }
+        }
+        initGame();
+    </script>
+</body>
+</html>
