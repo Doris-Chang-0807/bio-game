@@ -51,11 +51,55 @@
 
     // 遊戲題目庫
     const levels = [
-        { common: "家貓", hint: "跟『獅子 (Felis leo)』血緣很近，特徵是很小隻(catus)", correctG: "Felis", correctS: "catus" },
-        { common: "現代智人", hint: "屬名是『人屬(Homo)』，特徵是『聰明的(sapiens)』", correctG: "Homo", correctS: "sapiens" },
-        { common: "台灣黑熊", hint: "屬名是『熊屬(Ursus)』，特徵是『台灣的(formosanus)』", correctG: "Ursus", correctS: "formosanus" }
+        { 
+            common: "家貓 (Felis catus)", 
+            hint: "與獅子 (Felis leo) 是親戚，特徵是『像貓的』。", 
+            correctG: "Felis", 
+            correctS: "catus" 
+        },
+        { 
+            common: "紅豆杉 (Taxus mairei)", 
+            hint: "屬名是紅豆杉屬，種小名是用來紀念發現者『梅爾 (mairei)』。", 
+            correctG: "Taxus", 
+            correctS: "mairei" 
+        },
+        { 
+            common: "台灣百合 (Lilium formosanum)", 
+            hint: "它是百合屬的一員，且因為是『台灣特有』而得名。", 
+            correctG: "Lilium", 
+            correctS: "formosanum" 
+        },
+        { 
+            common: "大腸桿菌 (Escherichia coli)", 
+            hint: "屬名源自發現者艾氏，種小名則說明牠住在我們的『結腸 (coli)』裡。", 
+            correctG: "Escherichia", 
+            correctS: "coli" 
+        },
+        { 
+            common: "黑猩猩 (Pan troglodytes)", 
+            hint: "跟人類血緣很近但不同屬。牠們屬於『潘 (Pan) 屬』，種小名意為『洞穴居住者』。", 
+            correctG: "Pan", 
+            correctS: "troglodytes" 
+        },
+        { 
+            common: "梅花鹿 (Cervus nippon)", 
+            hint: "屬於鹿屬，雖然是台灣特有亞種，但種小名意指『日本的』。", 
+            correctG: "Cervus", 
+            correctS: "nippon" 
+        }
     ];
 
+    // 別忘了同步更新混淆選項池，讓干擾項更多！
+    const pool = [
+        { text: "Felis", type: "genus" }, { text: "felis", type: "genus" },
+        { text: "catus", type: "species" }, { text: "Catus", type: "species" },
+        { text: "Lilium", type: "genus" }, { text: "formosanum", type: "species" },
+        { text: "Escherichia", type: "genus" }, { text: "coli", type: "species" },
+        { text: "Pan", type: "genus" }, { text: "troglodytes", type: "species" },
+        { text: "Cervus", type: "genus" }, { text: "nippon", type: "species" },
+        { text: "Taxus", type: "genus" }, { text: "mairei", type: "species" },
+        { text: "Formosanum", type: "species" } // 故意放一個大寫的種小名當陷阱
+    ];
     let currentLevel = 0;
 
     // 混淆選項
