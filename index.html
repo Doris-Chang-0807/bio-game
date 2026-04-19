@@ -3,162 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>林奈的鑑定實驗室</title>
+    <title>林奈的鑑定實驗室 - 生物二名法挑戰</title>
     <style>
-        body { font-family: "Microsoft JhengHei", sans-serif; background-color: #f0f4f8; text-align: center; padding: 20px; }
-        .lab-card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
-        .biologist-tip { background: #e3f2fd; padding: 10px; border-left: 5px solid #2196f3; margin-bottom: 20px; text-align: left; font-size: 14px; }
-        .slot-container { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
-        .slot { width: 180px; height: 50px; border: 2px dashed #aaa; border-radius: 8px; line-height: 50px; font-weight: bold; font-style: italic; background: #fafafa; }
-        .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
-        .btn { padding: 10px 15px; background: #fff; border: 2px solid #2196f3; border-radius: 20px; cursor: pointer; transition: 0.3s; }
-        .btn:hover { background: #2196f3; color: white; }
-        #feedback { margin-top: 20px; font-weight: bold; min-height: 24px; }
-        .success { color: #4caf50; }
-        .error { color: #f44336; }
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #27ae60;
+            --error: #e74c3c;
+            --bg: #f4f7f6;
+        }
+        body { font-family: "Microsoft JhengHei", sans-serif; background-color: var(--bg); color: var(--primary); padding: 20px; line-height: 1.6; }
+        .lab-card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 700px; margin: 0 auto; }
+        h2 { color: var(--primary); margin-bottom: 10px; }
+        .biologist-tip { background: #ebf5fb; padding: 15px; border-left: 6px solid var(--accent); margin-bottom: 25px; text-align: left; font-size: 15px; border-radius: 4px; }
+        .target-box { background: #fdfefe; border: 2px solid #eee; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .slot-container { display: flex; justify-content: center; gap: 15px; margin: 25px 0; flex-wrap: wrap; }
+        .slot { width: 220px; height: 60px; border: 3px dashed #cbd5e0; border-radius: 12px; line-height: 60px; font-weight: bold; font-style: italic; font-size: 1.2rem; background: #fff; transition: 0.3s; }
+        .slot.filled { border-style: solid; border-color: var(--accent); color: var(--accent); background: #f0f7ff; }
+        .options-title { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+        .btn { padding: 12px 20px; background: white; border: 2px solid #dcdde1; border-radius: 50px; cursor: pointer; transition: all 0.2s; font-style: italic; font-weight: 500; }
+        .btn:hover { border-color: var(--accent); background: var(--accent); color: white; transform: translateY(-2px); }
+        .btn.selected { background: #dcdde1; cursor: default; }
+        #feedback { margin-top: 25px; font-weight: bold; min-height: 30px; font-size: 1.1rem; }
+        .success { color: var(--success); }
+        .error { color: var(--error); }
+        .submit-btn { margin-top: 30px; padding: 15px 40px; background: var(--primary); color: white; border: none; border-radius: 50px; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        .submit-btn:hover { background: #1a252f; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .progress { font-size: 0.9rem; color: #95a5a6; margin-bottom: 20px; }
     </style>
 </head>
 <body>
 
 <div class="lab-card">
+    <div class="progress" id="progress-text">關卡：1 / 8</div>
     <h2>🔬 林奈的鑑定實驗室</h2>
+    
     <div class="biologist-tip">
-        <strong>林奈提醒：</strong><br>
-        1. <b>屬名</b>是名詞，代表血緣，字首要<b>大寫</b>。<br>
-        2. <b>種小名</b>是形容詞，代表特徵。
+        <strong>林奈的命名筆記：</strong><br>
+        • <b>屬名 (Genus)</b>：第一個字大寫，代表生物的血緣親戚。<br>
+        • <b>種小名 (Species)</b>：全部小寫，通常是形容詞，描述生物特徵。
     </div>
 
-    <h3 id="target-bio">正在鑑定：家貓 (跟我有血緣的是獅子)</h3>
+    <div class="target-box">
+        <h3 id="target-common" style="margin-top:0;">正在鑑定：載入中...</h3>
+        <p id="target-hint" style="color: #636e72; font-size: 0.95rem;"></p>
+    </div>
     
     <div class="slot-container">
-        <div id="slot-genus" class="slot" ondrop="drop(event, 'genus')" ondragover="allowDrop(event)">屬名 (名詞)</div>
-        <div id="slot-species" class="slot" ondrop="drop(event, 'species')" ondragover="allowDrop(event)">種小名 (形容詞)</div>
+        <div id="slot-genus" class="slot">屬名 (名詞)</div>
+        <div id="slot-species" class="slot">種小名 (形容詞)</div>
     </div>
 
     <div id="feedback"></div>
 
-    <div class="options" id="option-pool">
-        </div>
+    <div class="options-title">標本標籤池 (請點擊選擇)</div>
+    <div class="options" id="option-pool"></div>
     
-    <button onclick="checkAnswer()" style="margin-top:30px; padding:10px 30px; border-radius:10px; cursor:pointer;">送出鑑定結果</button>
+    <button class="submit-btn" onclick="checkAnswer()">送出鑑定報告</button>
 </div>
 
 <script>
-    const gameState = {
-        genus: "",
-        species: ""
-    };
-
-    // 遊戲題目庫
     const levels = [
-        { 
-            common: "家貓 (Felis catus)", 
-            hint: "與獅子 (Felis leo) 是親戚，特徵是『像貓的』。", 
-            correctG: "Felis", 
-            correctS: "catus" 
-        },
-        { 
-            common: "紅豆杉 (Taxus mairei)", 
-            hint: "屬名是紅豆杉屬，種小名是用來紀念發現者『梅爾 (mairei)』。", 
-            correctG: "Taxus", 
-            correctS: "mairei" 
-        },
-        { 
-            common: "台灣百合 (Lilium formosanum)", 
-            hint: "它是百合屬的一員，且因為是『台灣特有』而得名。", 
-            correctG: "Lilium", 
-            correctS: "formosanum" 
-        },
-        { 
-            common: "大腸桿菌 (Escherichia coli)", 
-            hint: "屬名源自發現者艾氏，種小名則說明牠住在我們的『結腸 (coli)』裡。", 
-            correctG: "Escherichia", 
-            correctS: "coli" 
-        },
-        { 
-            common: "黑猩猩 (Pan troglodytes)", 
-            hint: "跟人類血緣很近但不同屬。牠們屬於『潘 (Pan) 屬』，種小名意為『洞穴居住者』。", 
-            correctG: "Pan", 
-            correctS: "troglodytes" 
-        },
-        { 
-            common: "梅花鹿 (Cervus nippon)", 
-            hint: "屬於鹿屬，雖然是台灣特有亞種，但種小名意指『日本的』。", 
-            correctG: "Cervus", 
-            correctS: "nippon" 
-        }
+        { common: "家貓", hint: "跟『獅子 (Felis leo)』同屬，特徵是『貓的 (catus)』。", correctG: "Felis", correctS: "catus" },
+        { common: "台灣百合", hint: "屬於『百合屬 (Lilium)』，因為是『台灣的 (formosanum)』而得名。", correctG: "Lilium", correctS: "formosanum" },
+        { common: "現代智人", hint: "我們屬於『人屬 (Homo)』，特徵是『聰明的 (sapiens)』。", correctG: "Homo", correctS: "sapiens" },
+        { common: "大腸桿菌", hint: "屬名源自發現者埃希氏 (Escherichia)，種小名意指『結腸 (coli)』。", correctG: "Escherichia", correctS: "coli" },
+        { common: "台灣黑熊", hint: "屬於『熊屬 (Ursus)』，特徵同樣標註為『台灣的 (formosanus)』。", correctG: "Ursus", correctS: "formosanus" },
+        { common: "甘薯 (地瓜)", hint: "屬於『牽牛花屬 (Ipomoea)』，種小名意思是『可食用的 (batatas)』。", correctG: "Ipomoea", correctS: "batatas" },
+        { common: "麻雀", hint: "屬於『麻雀屬 (Passer)』，種小名意思是『家裡的 (domesticus)』。", correctG: "Passer", correctS: "domesticus" },
+        { common: "梅花鹿", hint: "屬於『鹿屬 (Cervus)』，種小名 nippon 暗示了與日本的關聯。", correctG: "Cervus", correctS: "nippon" }
     ];
 
-    // 別忘了同步更新混淆選項池，讓干擾項更多！
-    const pool = [
-        { text: "Felis", type: "genus" }, { text: "felis", type: "genus" },
-        { text: "catus", type: "species" }, { text: "Catus", type: "species" },
-        { text: "Lilium", type: "genus" }, { text: "formosanum", type: "species" },
-        { text: "Escherichia", type: "genus" }, { text: "coli", type: "species" },
-        { text: "Pan", type: "genus" }, { text: "troglodytes", type: "species" },
-        { text: "Cervus", type: "genus" }, { text: "nippon", type: "species" },
-        { text: "Taxus", type: "genus" }, { text: "mairei", type: "species" },
-        { text: "Formosanum", type: "species" } // 故意放一個大寫的種小名當陷阱
+    // 產生所有可能的選項（包含正確與干擾項）
+    const allOptions = [
+        "Felis", "felis", "catus", "Catus", 
+        "Lilium", "lilium", "formosanum", "Formosanum",
+        "Homo", "sapiens", "Escherichia", "coli", 
+        "Ursus", "formosanus", "Ipomoea", "batatas", 
+        "Passer", "domesticus", "Cervus", "nippon"
     ];
+
     let currentLevel = 0;
+    let selectedGenus = "";
+    let selectedSpecies = "";
 
-    // 混淆選項
-    const pool = [
-        { text: "Felis", type: "genus" }, { text: "felis", type: "genus" },
-        { text: "catus", type: "species" }, { text: "Catus", type: "species" },
-        { text: "Homo", type: "genus" }, { text: "sapiens", type: "species" },
-        { text: "Ursus", type: "genus" }, { text: "formosanus", type: "species" }
-    ];
+    function initGame() {
+        const level = levels[currentLevel];
+        document.getElementById('progress-text').innerText = `關卡：${currentLevel + 1} / ${levels.length}`;
+        document.getElementById('target-common').innerText = `正在鑑定：${level.common}`;
+        document.getElementById('target-hint').innerText = `💡 提示：${level.hint}`;
+        document.getElementById('feedback').innerText = "";
+        
+        selectedGenus = "";
+        selectedSpecies = "";
+        const gSlot = document.getElementById('slot-genus');
+        const sSlot = document.getElementById('slot-species');
+        gSlot.innerText = "屬名 (名詞)";
+        sSlot.innerText = "種小名 (形容詞)";
+        gSlot.classList.remove('filled');
+        sSlot.classList.remove('filled');
 
-    function init() {
-        const target = levels[currentLevel];
-        document.getElementById('target-bio').innerText = `正在鑑定：${target.common} (${target.hint})`;
+        renderOptions();
+    }
+
+    function renderOptions() {
         const poolEl = document.getElementById('option-pool');
         poolEl.innerHTML = "";
         
-        // 隨機排列選項
-        pool.sort(() => Math.random() - 0.5).forEach((opt, i) => {
+        // 隨機打亂選項
+        const shuffled = [...new Set(allOptions)].sort(() => Math.random() - 0.5);
+        
+        shuffled.forEach(text => {
             const btn = document.createElement('button');
             btn.className = "btn";
-            btn.innerText = opt.text;
-            btn.onclick = () => select(opt.text, opt.type);
+            btn.innerText = text;
+            btn.onclick = () => handleSelect(text, btn);
             poolEl.appendChild(btn);
         });
     }
 
-    function select(text, type) {
-        if(type === 'genus') {
-            gameState.genus = text;
-            document.getElementById('slot-genus').innerText = text;
+    function handleSelect(text, btn) {
+        // 簡單邏輯：首字母大寫通常是屬名，小寫是種小名
+        if (text[0] === text[0].toUpperCase()) {
+            selectedGenus = text;
+            const slot = document.getElementById('slot-genus');
+            slot.innerText = text;
+            slot.classList.add('filled');
         } else {
-            gameState.species = text;
-            document.getElementById('slot-species').innerText = text;
+            selectedSpecies = text;
+            const slot = document.getElementById('slot-species');
+            slot.innerText = text;
+            slot.classList.add('filled');
         }
     }
 
     function checkAnswer() {
-        const target = levels[currentLevel];
+        const level = levels[currentLevel];
         const feedback = document.getElementById('feedback');
         
-        if (gameState.genus === target.correctG && gameState.species === target.correctS) {
-            feedback.innerHTML = "<span class='success'>✅ 正確！林奈感到欣慰。</span>";
+        if (!selectedGenus || !selectedSpecies) {
+            feedback.innerHTML = "<span class='error'>尚未完成鑑定！請從下方選擇標籤。</span>";
+            return;
+        }
+
+        if (selectedGenus === level.correctG && selectedSpecies === level.correctS) {
+            feedback.innerHTML = "<span class='success'>✅ 鑑定正確！這對生物分類學很有貢獻。</span>";
+            
             setTimeout(() => {
-                currentLevel = (currentLevel + 1) % levels.length;
-                gameState.genus = ""; gameState.species = "";
-                document.getElementById('slot-genus').innerText = "屬名 (名詞)";
-                document.getElementById('slot-species').innerText = "種小名 (形容詞)";
-                feedback.innerText = "";
-                init();
-            }, 2000);
+                currentLevel++;
+                if (currentLevel < levels.length) {
+                    initGame();
+                } else {
+                    document.querySelector('.lab-card').innerHTML = `
+                        <h2 class="success">🏆 恭喜完成！</h2>
+                        <p>你已經掌握了林奈的二名法，你是真正的生物鑑定大師。</p>
+                        <button class="submit-btn" onclick="location.reload()">重新挑戰</button>
+                    `;
+                }
+            }, 1800);
         } else {
-            let msg = "❌ 鑑定失敗！";
-            if (gameState.genus === target.correctG.toLowerCase()) msg += " 注意：屬名字首要大寫！";
-            if (gameState.species.charAt(0) === gameState.species.charAt(0).toUpperCase() && gameState.species !== "") msg += " 注意：種小名不用大寫。";
-            feedback.innerHTML = `<span class='error'>${msg}</span>`;
+            let errorMsg = "❌ 鑑定報告被退回了！";
+            if (selectedGenus === level.correctG.toLowerCase()) {
+                errorMsg += " 記住：屬名首字母必須大寫。";
+            } else if (selectedSpecies[0] === selectedSpecies[0].toUpperCase()) {
+                errorMsg += " 記住：種小名不需要大寫。";
+            } else {
+                errorMsg += " 請再確認血緣（屬名）與特徵（種小名）是否選對。";
+            }
+            feedback.innerHTML = `<span class='error'>${errorMsg}</span>`;
         }
     }
 
-    init();
+    initGame();
 </script>
 
 </body>
